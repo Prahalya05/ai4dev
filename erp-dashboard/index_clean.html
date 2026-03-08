@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demandra — Command Center</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                    <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5" stroke="url(#bg)" stroke-width="2" fill="none"/>
+                    <polygon points="12 7 17 9.8 17 14.2 12 17 7 14.2 7 9.8" fill="url(#bg)" opacity="0.7"/>
+                    <defs><linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#34d399"/><stop offset="100%" style="stop-color:#818cf8"/></linearGradient></defs>
+                </svg>
+            </div>
+            <span class="brand-text">Demandra</span>
+        </div>
+        <nav class="sidebar-nav">
+            <button class="nav-item active" data-view="dashboard">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="7" height="7" />
+                    <rect x="14" y="3" width="7" height="7" />
+                    <rect x="3" y="14" width="7" height="7" />
+                    <rect x="14" y="14" width="7" height="7" />
+                </svg>
+                <span>Dashboard</span>
+            </button>
+            <button class="nav-item" data-view="orders">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 16h6" />
+                    <path d="M21 10V8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4" />
+                    <path d="m3.3 7 8.7 5 8.7-5" />
+                    <path d="M12 22V12" />
+                </svg>
+                <span>Orders</span>
+            </button>
+            <button class="nav-item" data-view="logistics">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" />
+                    <path d="M15 18H9" />
+                    <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.63l-3.5-4.35A1 1 0 0 0 17.5 9H14" />
+                    <circle cx="17" cy="18" r="2" />
+                    <circle cx="7" cy="18" r="2" />
+                </svg>
+                <span>Logistics</span>
+            </button>
+            <button class="nav-item" data-view="workforce">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                    <circle cx="9" cy="7" r="4" />
+                    <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                </svg>
+                <span>Workforce</span>
+            </button>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="sys-status">
+                <div class="sys-dot"></div>
+                <span>System Online</span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- MAIN -->
+    <div class="main-wrapper">
+        <!-- TOPBAR -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <h1>Command Center</h1>
+                <span class="breadcrumb">Overview</span>
+            </div>
+            <div class="topbar-right">
+                <div id="liveBanner" class="live-banner live-banner-muted">Connecting...</div>
+                <button id="seedBtn" class="topbar-btn btn-seed">Seed Demo Data</button>
+                <button id="clearBtn" class="topbar-btn btn-clear">Clear DB</button>
+                <div class="badge-online">
+                    <div class="badge-dot-live"></div> 3 Agents Online
+                </div>
+                <div class="badge-warn" id="approvalBadge" style="display:none; cursor:pointer;"
+                    onclick="window.approveAllAwaiting()" title="Approve All">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                        <path d="M12 8v4" />
+                        <path d="M12 16h.01" />
+                    </svg>
+                    <span id="approvalCount">0</span> Awaiting
+                </div>
+            </div>
+        </header>
+
+        <!-- CONTENT -->
+        <main class="content">
+
+            <!-- ═══ DASHBOARD VIEW ═══ -->
+            <div class="view-page active" data-page="dashboard">
+                <section class="kpi-row" id="kpiRow">
+                    <div class="kpi" style="--delay:0">
+                        <div class="kpi-icon blue">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>
+                        </div>
+                        <div class="kpi-body"><span class="kpi-value" id="totalReqs">0</span><span class="kpi-label">Total Orders</span></div>
+                    </div>
+                    <div class="kpi" style="--delay:1">
+                        <div class="kpi-icon amber">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                        </div>
+                        <div class="kpi-body"><span class="kpi-value" id="pendingReqs">0</span><span class="kpi-label">Pending</span></div>
+                    </div>
+                    <div class="kpi" style="--delay:2">
+                        <div class="kpi-icon red">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                        </div>
+                        <div class="kpi-body"><span class="kpi-value" id="activeSpikes">0</span><span class="kpi-label">Spikes</span></div>
+                    </div>
+                    <div class="kpi" style="--delay:3">
+                        <div class="kpi-icon green">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                        </div>
+                        <div class="kpi-body"><span class="kpi-value" id="completedReqs">0</span><span class="kpi-label">Approved</span></div>
+                    </div>
+                </section>
+
+                <section class="split-panel">
+                    <div class="panel panel-table">
+                        <div class="panel-header"><h2>Demand Requests</h2></div>
+                            <div class="table-wrap">
+                                <table>
+                                    <thead><tr><th>Order</th><th>Product</th><th>Qty</th><th>Risk</th><th>Status</th><th>Date</th></tr></thead>
+                                    <tbody id="tableBody"><tr class="empty-row"><td colspan="6">Loading...</td></tr></tbody>
+                                </table>
+                            </div>
+                    </div>
+                    <div class="panel panel-detail" id="detailPanel">
+                        <div id="detailEmpty" class="detail-empty">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.15"><path d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5"/></svg>
+                            <p>Select an order</p>
+                        </div>
+                        <div id="detailContent" style="display:none">
+                            <div class="panel-header"><h2 id="detailTitle">—</h2><span class="pill" id="detailStatus"></span></div>
+                            <div class="detail-meta" id="detailMeta"></div>
+                            <div class="detail-section" id="riskSection" style="display:none">
+                                <label class="section-label">Risk Assessment</label>
+                                <div class="risk-bar"><div class="risk-fill" id="riskFill"></div></div>
+                                <div class="risk-info"><span class="risk-num" id="riskNum">0%</span><span class="risk-tag" id="riskTag">—</span></div>
+                            </div>
+                            <div class="detail-section"><label class="section-label">Pipeline</label><div class="pipeline" id="pipeline"></div></div>
+                            <div class="detail-section" id="insightsSection" style="display:none">
+                                <label class="section-label">AI Analysis</label>
+                                <div class="insights-box" id="insightsBox"></div>
+                            </div>
+                            <div class="detail-section" id="approvalSection" style="display:none">
+                                <label class="section-label">Human Approval</label>
+                                <div class="approval-box">
+                                    <p class="approval-msg" id="approvalMsg">Review and approve or reject.</p>
+                                    <div class="approval-btns" id="approvalBtns">
+                                        <button class="btn btn-approve" id="btnApprove"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Approve</button>
+                                        <button class="btn btn-reject" id="btnReject"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> Reject</button>
+                                    </div>
+                                    <div id="approvalFeedback"></div>
+                                </div>
+                            </div>
+                            <div class="detail-section" id="mapSection" style="display:none">
+                                <label class="section-label">Logistics</label>
+                                <div class="map-box"><span class="map-tag" id="mapTag">Order Ready</span>
+                                    <iframe width="100%" height="170" style="border:0;border-radius:6px;margin-top:8px;filter:invert(90%) hue-rotate(180deg);" loading="lazy" allowfullscreen src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15224.999273461426!2d78.3694086!3d17.4477382!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb93dc8c5d69df%3A0x19688beb557fa0ee!2sHITEC%20City%2C%20Hyderabad%2C%20Telangana%20500081!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"></iframe>
+                                </div>
+                            </div>
+                            <div class="detail-section" id="qaSystemSection" style="display:none">
+                                <label class="section-label" style="color:var(--amber);">Quality Assurance Alert</label>
+                                <div class="ai-box" style="border-left-color:var(--amber)">
+                                    <div class="ai-row"><div class="ai-label" style="color:var(--amber);">Client Feedback</div></div>
+                                    <div class="ai-desc" id="qaFeedbackBox" style="font-style:italic;margin-bottom:6px;"></div>
+                                    <div class="ai-desc" id="qaMetaBox" style="font-size:0.70rem;color:var(--text-3);margin-bottom:10px;"></div>
+                                    <div class="ai-row"><div class="ai-label" style="color:var(--amber);">AI Standardized QA Report</div></div>
+                                    <pre id="qaReportBox" style="font-family:var(--mono); font-size:0.73rem; color:var(--text); white-space:pre-wrap; background:rgba(0,0,0,0.15); padding:10px; border-radius:6px;"></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- ═══ ORDERS VIEW ═══ -->
+            <div class="view-page" data-page="orders">
+                <section class="kpi-row">
+                    <div class="kpi" style="--delay:0"><div class="kpi-icon amber"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><div class="kpi-body"><span class="kpi-value" id="ordPending">0</span><span class="kpi-label">Pending</span></div></div>
+                    <div class="kpi" style="--delay:1"><div class="kpi-icon blue"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg></div><div class="kpi-body"><span class="kpi-value" id="ordAnalysed">0</span><span class="kpi-label">Analysed</span></div></div>
+                    <div class="kpi" style="--delay:2"><div class="kpi-icon green"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div><div class="kpi-body"><span class="kpi-value" id="ordApproved">0</span><span class="kpi-label">Approved</span></div></div>
+                    <div class="kpi" style="--delay:3"><div class="kpi-icon red"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div><div class="kpi-body"><span class="kpi-value" id="ordRejected">0</span><span class="kpi-label">Rejected</span></div></div>
+                </section>
+                <section class="split-panel">
+                    <div class="panel" style="flex:1">
+                        <div class="panel-header"><h2>All Orders</h2>
+                            <div style="display:flex;gap:6px;">
+                                <select id="ordFilterStatus" style="font-family:var(--font);font-size:0.75rem;padding:4px 8px;border:1px solid var(--border);border-radius:6px;background:var(--bg-secondary);color:var(--text);">
+                                    <option value="all">All Statuses</option><option value="pending">Pending</option><option value="analysed">Analysed</option><option value="procuring">Procuring</option><option value="awaiting_approval">Awaiting</option><option value="approved">Approved</option><option value="completed">Completed</option><option value="rejected">Rejected</option>
+                                </select>
+                                <select id="ordFilterRisk" style="font-family:var(--font);font-size:0.75rem;padding:4px 8px;border:1px solid var(--border);border-radius:6px;background:var(--bg-secondary);color:var(--text);">
+                                    <option value="all">All Risk</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="table-wrap"><table><thead><tr><th>Order</th><th>Client</th><th>Product</th><th>Qty</th><th>Risk</th><th>Status</th><th>Created</th></tr></thead><tbody id="ordTableBody"></tbody></table></div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- ═══ LOGISTICS VIEW ═══ -->
+            <div class="view-page" data-page="logistics">
+                <section class="kpi-row">
+                    <div class="kpi" style="--delay:0"><div class="kpi-icon green"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.63l-3.5-4.35A1 1 0 0 0 17.5 9H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg></div><div class="kpi-body"><span class="kpi-value" id="logDispatched">0</span><span class="kpi-label">Dispatched</span></div></div>
+                    <div class="kpi" style="--delay:1"><div class="kpi-icon amber"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div class="kpi-body"><span class="kpi-value" id="logRerouted">0</span><span class="kpi-label">Rerouted</span></div></div>
+                    <div class="kpi" style="--delay:2"><div class="kpi-icon blue"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div><div class="kpi-body"><span class="kpi-value" id="logInTransit">0</span><span class="kpi-label">In Transit</span></div></div>
+                    <div class="kpi" style="--delay:3"><div class="kpi-icon red"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg></div><div class="kpi-body"><span class="kpi-value" id="logQaAlerts">0</span><span class="kpi-label">QA Alerts</span></div></div>
+                </section>
+                <section class="split-panel">
+                    <div class="panel" style="flex:1.4">
+                        <div class="panel-header"><h2>Shipment Tracking</h2></div>
+                        <div class="table-wrap"><table><thead><tr><th>Order</th><th>Product</th><th>Qty</th><th>Vendor</th><th>Status</th></tr></thead><tbody id="logTableBody"></tbody></table></div>
+                    </div>
+                    <div class="panel" style="flex:1">
+                        <div class="panel-header"><h2>Routing Map</h2></div>
+                        <div style="padding:1rem;">
+                            <div class="map-box"><span class="map-tag">Live Tracking</span>
+                                <iframe width="100%" height="320" style="border:0;border-radius:6px;margin-top:8px;" loading="lazy" allowfullscreen src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15224.999273461426!2d78.3694086!3d17.4477382!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb93dc8c5d69df%3A0x19688beb557fa0ee!2sHITEC%20City%2C%20Hyderabad%2C%20Telangana%20500081!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"></iframe>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- ═══ WORKFORCE VIEW ═══ -->
+            <div class="view-page" data-page="workforce">
+                <section class="kpi-row">
+                    <div class="kpi" style="--delay:0"><div class="kpi-icon blue"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div><div class="kpi-body"><span class="kpi-value" id="wfTotal">0</span><span class="kpi-label">Workers Assigned</span></div></div>
+                    <div class="kpi" style="--delay:1"><div class="kpi-icon amber"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><div class="kpi-body"><span class="kpi-value" id="wfOvertime">0</span><span class="kpi-label">On Overtime</span></div></div>
+                    <div class="kpi" style="--delay:2"><div class="kpi-icon green"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div><div class="kpi-body"><span class="kpi-value" id="wfCompleted">0</span><span class="kpi-label">Completed Tasks</span></div></div>
+                    <div class="kpi" style="--delay:3"><div class="kpi-icon red"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div><div class="kpi-body"><span class="kpi-value" id="wfSpike">0</span><span class="kpi-label">Spike Orders</span></div></div>
+                </section>
+                <section class="split-panel">
+                    <div class="panel" style="flex:1">
+                        <div class="panel-header"><h2>Workforce Allocation</h2></div>
+                        <div class="table-wrap"><table><thead><tr><th>Order</th><th>Product</th><th>Workers</th><th>Overtime</th><th>Severity</th><th>Status</th></tr></thead><tbody id="wfTableBody"></tbody></table></div>
+                    </div>
+                </section>
+            </div>
+
+        </main>
+    </div>
+
+    <script type="module" src="app.js"></script>
+
+var SEED_TYPES = ["3-Phase Induction Motor (20HP)","Submersible Pump (5KW)","Centrifugal Pump (1000 L/m)","Copper Winding Coil (Grade A)","Steel Shaft (EN8)","Bearing Assembly (6308ZZ)","Control Panel (VFD 15HP)","Cable Assembly (XLPE 4C)","Gasket Kit (NBR-70)","Impeller (SS316)","Stator Core (CRGO M4)","Coupling (Flexible Jaw)","Thermal Relay (25A)","Contactor (32A 3P)","Terminal Block (Set 12W)"];
+var SEED_CLIENTS = ["CLI-EXT88","CLI-MFG12","CLI-IND45","CLI-AGR20","CLI-PWR67","CLI-MIN33","CLI-CON90","CLI-OIL15","CLI-TEX78","CLI-CHM41","CLI-AUT55","CLI-DEF09","CLI-SHP22","CLI-ENR31","CLI-PHA60"];
+var SEED_STATUSES = ["pending","analysed","procuring","workforce","awaiting_approval","approved","completed","rejected"];
+var SEED_WEIGHTS = [8,12,10,8,15,25,18,4];
+var SEED_VENDORS = ["Aurixa Heavy Metals Org.","Global Copper Dynamics","SteelWorks Prime","FastTrack Components","Silicon Laminates Inc.","Everest Packaging Corp","Titan Alloys Ltd.","Pacific Wire Solutions","Alpine Bearings Co.","Delta Polymer Tech","Coastal Steel Fabricators","Summit Casting Works"];
+function _wr(items,weights){var t=weights.reduce(function(a,b){return a+b},0),r=Math.random()*t;for(var i=0;i<items.length;i++){r-=weights[i];if(r<=0)return items[i]}return items[items.length-1]}
+function _rid(){return 'j'+Array.from({length:24},function(){return'abcdefghijklmnopqrstuvwxyz0123456789'[Math.floor(Math.random()*36)]}).join('')}
+function _rd(d){var dt=new Date();dt.setDate(dt.getDate()-Math.floor(Math.random()*d));dt.setHours(Math.floor(Math.random()*24),Math.floor(Math.random()*60));return dt.getTime()}
+function _rec(status,spike,rl){var s=spike?["High demand spike detected. "+(rl==='high'?'Escalate to senior procurement.':'AI-drafted plan ready for review.'),"Demand exceeds threshold. Multi-vendor allocation recommended.","Supply chain stress detected. "+(rl==='low'?'Auto-approved.':'Manual review suggested.'),"Spike confirmed via historical pattern. Block ledger match found.","Emergency procurement protocol activated. Vendor trust scores evaluated."]:["Normal demand levels. Standard processing.","Low demand — rerouted from neighboring warehouse.","Routine order. No action required.","Demand within expected range. Ledger pattern matched."];return s[Math.floor(Math.random()*s.length)]}
+function _qafb(){var f=["Motor vibration exceeds limits after 48h test.","Incorrect shaft diameter — doesn't match PO spec.","Packaging damaged during transit.","Insulation resistance below spec on 12% of batch.","Coupling misalignment — vendor tolerance issue.","Thermal relay tripping at 80% rated load.","Cable jacket micro-cracks after bend test.","Impeller balance check failed."];return f[Math.floor(Math.random()*f.length)]}
+function generateSeedData(count){count=count||1000;var data=[];for(var i=0;i<count;i++){var st=_wr(SEED_STATUSES,SEED_WEIGHTS),qty=Math.floor(Math.random()*50000)+100,th=Math.floor(qty*(0.3+Math.random()*0.4)),spike=qty>th,rs=null,rl=null;if(st!=='pending'){rs=Math.floor(Math.random()*100);rl=rs>70?'high':rs>35?'medium':'low'}var ha=['approved','completed'].indexOf(st)>=0,rej=st==='rejected',ai=null;if(st!=='pending'){var sv=[SEED_VENDORS[Math.floor(Math.random()*SEED_VENDORS.length)]];if(spike)sv.push(SEED_VENDORS[Math.floor(Math.random()*SEED_VENDORS.length)]);ai=JSON.stringify({spikeDetected:spike,severity:spike?(rs>70?'critical':rs>35?'moderate':'mild'):'none',riskScore:rs,riskLevel:rl,vendors:sv,workersAssigned:spike?Math.floor(Math.random()*80)+10:null,overtime:spike?Math.random()>0.5:false,recommendation:_rec(st,spike,rl),accuracy:{overall:+(75+Math.random()*20).toFixed(1),demandAgent:+(70+Math.random()*25).toFixed(1),procurementAgent:spike?+(72+Math.random()*22).toFixed(1):null,workforceAgent:spike?+(68+Math.random()*27).toFixed(1):null}})}var qs=null,qf=null,qr=null;if(ha&&Math.random()>0.7){qs=Math.random()>0.5?'analyzed':'reported';qf=_qafb();if(qs==='analyzed'){var rc=['Material fatigue','Assembly defect','Supplier non-compliance','Transit damage'],sv2=['Critical','Major','Minor'],ac=['Vendor recall initiated','Replacement in transit','Credit issued','Inspection flagged'];qr='Root Cause: '+rc[Math.floor(Math.random()*4)]+'\nSeverity: '+sv2[Math.floor(Math.random()*3)]+'\nAction: '+ac[Math.floor(Math.random()*4)]}}data.push({_id:_rid(),_creationTime:_rd(90),clientId:SEED_CLIENTS[Math.floor(Math.random()*SEED_CLIENTS.length)],productName:SEED_PRODUCTS[Math.floor(Math.random()*SEED_PRODUCTS.length)],productType:SEED_TYPES[Math.floor(Math.random()*SEED_TYPES.length)],quantity:qty,threshold:th,status:st,spikeDetected:spike,riskScore:rs,riskLevel:rl,aiInsights:ai,humanApproval:ha?'approved':rej?'rejected':null,approvalNote:ha?'Approved by operator.':rej?'Rejected — insufficient compliance.':null,qualityStatus:qs,qualityFeedback:qf,qualityReport:qr})}data.sort(function(a,b){return b._creationTime-a._creationTime});return data}
+    </script>
+    <script>
+// ── APP LOGIC ──
+var client = null;
+var useLocalData = true;
+
+var STATUSES = ['pending','analysed','procuring','workforce','awaiting_approval','approved'];
+var STATUS_LABELS = {pending:'Pending',analysed:'Analysed',procuring:'Procuring',workforce:'Workforce',awaiting_approval:'Awaiting',approved:'Approved',completed:'Completed',rejected:'Rejected'};
+var PILL_MAP = {pending:'pill-pending',analysed:'pill-analysed',procuring:'pill-procuring',workforce:'pill-workforce',awaiting_approval:'pill-awaiting',approved:'pill-approved',completed:'pill-completed',rejected:'pill-rejected'};
+
+var allRequests = [];
+var selectedId = null;
+var currentView = 'dashboard';
+var VIEW_TITLES = {dashboard:'Command Center',orders:'Orders',logistics:'Logistics',workforce:'Workforce'};
+
+// ── SIDEBAR VIEW ROUTING ──
+document.querySelectorAll('.nav-item').forEach(function(btn){
+    btn.addEventListener('click',function(){
+        var view = btn.getAttribute('data-view');
+        if(view === currentView) return;
+        document.querySelectorAll('.nav-item').forEach(function(b){b.classList.remove('active')});
+        btn.classList.add('active');
+        document.querySelectorAll('.view-page').forEach(function(p){p.classList.remove('active')});
+        var target = document.querySelector('[data-page="'+view+'"]');
+        if(target) target.classList.add('active');
+        currentView = view;
+        document.querySelector('.topbar-left h1').textContent = VIEW_TITLES[view] || 'Command Center';
+        document.querySelector('.topbar-left .breadcrumb').textContent = view === 'dashboard' ? 'Overview' : VIEW_TITLES[view];
+        if(view === 'orders') renderOrdersView();
+        else if(view === 'logistics') renderLogisticsView();
+        else if(view === 'workforce') renderWorkforceView();
+    });
+});
+
+document.addEventListener('DOMContentLoaded',function(){
+    allRequests = generateSeedData(1000);
+    render();
+    // Wire up order filters
+    var fs = document.getElementById('ordFilterStatus');
+    var fr = document.getElementById('ordFilterRisk');
+    if(fs) fs.addEventListener('change', renderOrdersView);
+    if(fr) fr.addEventListener('change', renderOrdersView);
+});
+
+function render(){
+    updateStats();
+    renderTable();
+    if(selectedId){var req=allRequests.find(function(r){return r._id===selectedId});if(req)renderDetail(req)}
+}
+
+function updateStats(){
+    document.getElementById('totalReqs').textContent=allRequests.length;
+    document.getElementById('pendingReqs').textContent=allRequests.filter(function(r){return r.status==='pending'}).length;
+    document.getElementById('activeSpikes').textContent=allRequests.filter(function(r){return r.spikeDetected}).length;
+    document.getElementById('completedReqs').textContent=allRequests.filter(function(r){return r.status==='approved'||r.status==='completed'}).length;
+    var aw=allRequests.filter(function(r){return r.status==='awaiting_approval'}).length;
+    var badge=document.getElementById('approvalBadge');
+    badge.style.display=aw>0?'flex':'none';
+    document.getElementById('approvalCount').textContent=aw;
+}
+
+function renderTable(){
+    var tbody=document.getElementById('tableBody');
+    if(!allRequests.length){tbody.innerHTML='<tr class="empty-row"><td colspan="5">No requests yet</td></tr>';return}
+    tbody.innerHTML=allRequests.map(function(req){
+        var pillCls=PILL_MAP[req.status]||'pill-pending';
+        var riskHtml='<span class="risk-tag-sm" style="opacity:0.3">—</span>';
+        if(req.riskScore!=null){var cls=req.riskLevel==='high'?'risk-high':req.riskLevel==='medium'?'risk-medium':'risk-low';riskHtml='<span class="risk-tag-sm '+cls+'">'+req.riskScore+'%</span>'}
+        var qaBadge='';
+        if(req.qualityStatus==='reported'||req.qualityStatus==='analyzed'){qaBadge='<span class="risk-tag-sm" style="background:var(--amber-light);color:var(--amber);margin-left:6px;padding:2px 6px">⚠ QA</span>'}
+        return '<tr class="'+(selectedId===req._id?'selected':'')+'" data-id="'+req._id+'"><td style="font-weight:600;font-family:var(--mono);font-size:0.74rem">#'+req._id.substring(0,6)+'</td><td>'+( req.productName||'—')+' '+qaBadge+'</td><td style="font-family:var(--mono)">'+(req.quantity||0).toLocaleString()+'</td><td>'+riskHtml+'</td><td><span class="pill '+pillCls+'">'+(STATUS_LABELS[req.status]||req.status)+'</span></td></tr>';
+    }).join('');
+    tbody.querySelectorAll('tr[data-id]').forEach(function(row){
+        row.addEventListener('click',function(){
+            selectedId=row.dataset.id;
+            var req=allRequests.find(function(r){return r._id===selectedId});
+            if(req)renderDetail(req);
+            tbody.querySelectorAll('tr').forEach(function(r){r.classList.remove('selected')});
+            row.classList.add('selected');
+        });
+    });
+}
+
+// ── ORDERS VIEW ──
+function renderOrdersView(){
+    var fs = document.getElementById('ordFilterStatus').value;
+    var fr = document.getElementById('ordFilterRisk').value;
+    var filtered = allRequests.filter(function(r){
+        if(fs !== 'all' && r.status !== fs) return false;
+        if(fr !== 'all' && r.riskLevel !== fr) return false;
+        return true;
+    });
+    document.getElementById('ordPending').textContent = filtered.filter(function(r){return r.status==='pending'}).length;
+    document.getElementById('ordAnalysed').textContent = filtered.filter(function(r){return r.status==='analysed'}).length;
+    document.getElementById('ordApproved').textContent = filtered.filter(function(r){return r.status==='approved'||r.status==='completed'}).length;
+    document.getElementById('ordRejected').textContent = filtered.filter(function(r){return r.status==='rejected'}).length;
+    var tb = document.getElementById('ordTableBody');
+    tb.innerHTML = filtered.map(function(r){
+        var pillCls = PILL_MAP[r.status]||'pill-pending';
+        var riskHtml = r.riskScore!=null ? '<span class="risk-tag-sm '+(r.riskLevel==='high'?'risk-high':r.riskLevel==='medium'?'risk-medium':'risk-low')+'">'+r.riskScore+'%</span>' : '<span style="opacity:0.3">—</span>';
+        var dt = new Date(r._creationTime);
+        var dateStr = dt.toLocaleDateString('en-IN',{day:'2-digit',month:'short'});
+        return '<tr><td style="font-weight:600;font-family:var(--mono);font-size:0.74rem">#'+r._id.substring(0,6)+'</td><td>'+r.clientId+'</td><td>'+r.productName+'</td><td style="font-family:var(--mono)">'+r.quantity.toLocaleString()+'</td><td>'+riskHtml+'</td><td><span class="pill '+pillCls+'">'+STATUS_LABELS[r.status]+'</span></td><td style="font-size:0.75rem;color:var(--text-3)">'+dateStr+'</td></tr>';
+    }).join('');
+}
+
+// ── LOGISTICS VIEW ──
+function renderLogisticsView(){
+    var dispatched = allRequests.filter(function(r){return r.status==='approved'||r.status==='completed'});
+    var rerouted = allRequests.filter(function(r){return !r.spikeDetected && r.status!=='pending'});
+    var qaAlerts = allRequests.filter(function(r){return r.qualityFeedback});
+    document.getElementById('logDispatched').textContent = dispatched.length;
+    document.getElementById('logRerouted').textContent = rerouted.filter(function(r){return r.riskLevel==='low'}).length;
+    document.getElementById('logInTransit').textContent = allRequests.filter(function(r){return r.status==='procuring'||r.status==='workforce'}).length;
+    document.getElementById('logQaAlerts').textContent = qaAlerts.length;
+    var tb = document.getElementById('logTableBody');
+    tb.innerHTML = dispatched.map(function(r){
+        var vendor = '—';
+        try { var p = JSON.parse(r.aiInsights); if(p.vendors && p.vendors[0]) vendor = p.vendors[0]; } catch(e){}
+        var pillCls = PILL_MAP[r.status]||'pill-approved';
+        return '<tr><td style="font-weight:600;font-family:var(--mono);font-size:0.74rem">#'+r._id.substring(0,6)+'</td><td>'+r.productName+'</td><td style="font-family:var(--mono)">'+r.quantity.toLocaleString()+'</td><td style="font-size:0.8rem">'+vendor+'</td><td><span class="pill '+pillCls+'">'+STATUS_LABELS[r.status]+'</span></td></tr>';
+    }).join('');
+}
+
+// ── WORKFORCE VIEW ──
+function renderWorkforceView(){
+    var spikeOrders = allRequests.filter(function(r){return r.spikeDetected && r.aiInsights});
+    var totalWorkers = 0, overtimeCount = 0;
+    spikeOrders.forEach(function(r){
+        try { var p = JSON.parse(r.aiInsights); if(p.workersAssigned) totalWorkers += p.workersAssigned; if(p.overtime) overtimeCount++; } catch(e){}
+    });
+    document.getElementById('wfTotal').textContent = totalWorkers;
+    document.getElementById('wfOvertime').textContent = overtimeCount;
+    document.getElementById('wfCompleted').textContent = allRequests.filter(function(r){return r.status==='completed'||r.status==='approved'}).length;
+    document.getElementById('wfSpike').textContent = spikeOrders.length;
+    var tb = document.getElementById('wfTableBody');
+    tb.innerHTML = spikeOrders.map(function(r){
+        var workers = '—', overtime = 'No', severity = '—';
+        try { var p = JSON.parse(r.aiInsights); workers = p.workersAssigned || '—'; overtime = p.overtime ? 'Yes' : 'No'; severity = (p.severity||'—').toUpperCase(); } catch(e){}
+        var pillCls = PILL_MAP[r.status]||'pill-pending';
+        var sevCls = severity==='CRITICAL'?'risk-high':severity==='MODERATE'?'risk-medium':'risk-low';
+        return '<tr><td style="font-weight:600;font-family:var(--mono);font-size:0.74rem">#'+r._id.substring(0,6)+'</td><td>'+r.productName+'</td><td style="font-family:var(--mono)">'+workers+'</td><td>'+overtime+'</td><td><span class="risk-tag-sm '+sevCls+'">'+severity+'</span></td><td><span class="pill '+pillCls+'">'+STATUS_LABELS[r.status]+'</span></td></tr>';
+    }).join('');
+}
+
+function renderDetail(req){
+    document.getElementById('detailEmpty').style.display='none';
+    var dc=document.getElementById('detailContent');dc.style.display='block';
+    document.getElementById('detailTitle').textContent='#'+req._id.substring(0,8);
+    var st=document.getElementById('detailStatus');st.textContent=STATUS_LABELS[req.status]||req.status;st.className='pill '+(PILL_MAP[req.status]||'pill-pending');
+    document.getElementById('detailMeta').innerHTML='<strong>Client:</strong> '+req.clientId+' &nbsp;·&nbsp; <strong>Product:</strong> '+(req.productName||'—')+' &nbsp;·&nbsp; <strong>Qty:</strong> '+(req.quantity||0).toLocaleString();
+    var rs=document.getElementById('riskSection');
+    if(req.riskScore!=null){rs.style.display='block';var color=req.riskLevel==='high'?'var(--red)':req.riskLevel==='medium'?'var(--amber)':'var(--green)';document.getElementById('riskFill').style.cssText='width:'+req.riskScore+'%;background:'+color;var rn=document.getElementById('riskNum');rn.textContent=req.riskScore+'%';rn.style.color=color;var rt=document.getElementById('riskTag');rt.textContent=req.riskLevel.toUpperCase()+' RISK';rt.style.color=color}else{rs.style.display='none'}
+    var steps=req.spikeDetected?STATUSES:['pending','analysed','awaiting_approval','approved'];var idx=steps.indexOf(req.status);
+    document.getElementById('pipeline').innerHTML=steps.map(function(s,i){var cls=i<idx?'done':i===idx?'active':'';return '<div class="pipe-step '+cls+'">'+(STATUS_LABELS[s]||s)+'</div>'}).join('');
+    var isec=document.getElementById('insightsSection');
+    if(req.aiInsights){isec.style.display='block';try{var p=JSON.parse(req.aiInsights);var html='';if(p.spikeDetected!==undefined)html+=insightRow('Spike',p.spikeDetected?'⚡ Yes':'✓ No');if(p.severity)html+=insightRow('Severity',p.severity.toUpperCase());if(p.vendors&&p.vendors.length)html+=insightRow('Vendors',p.vendors.join(', '));if(p.workersAssigned)html+=insightRow('Workers',p.workersAssigned);if(p.overtime!==undefined)html+=insightRow('Overtime',p.overtime?'Yes':'No');if(p.recommendation)html+='<div style="margin-top:8px;font-size:0.72rem;color:var(--text-2);line-height:1.5;font-style:italic">"'+p.recommendation+'"</div>';if(p.accuracy){var a=p.accuracy;var grade=a.overall>=90?'A+':a.overall>=80?'A':a.overall>=70?'B':a.overall>=60?'C':'D';var acolor=a.overall>=80?'var(--green)':a.overall>=60?'var(--amber)':'var(--red)';html+='<div class="accuracy-bar"><div class="accuracy-header"><span class="accuracy-title">AI Accuracy</span><span class="accuracy-score" style="color:'+acolor+'">'+a.overall+'/100 <small style="font-weight:500;opacity:0.7">'+grade+'</small></span></div><div class="accuracy-agents">'+(a.demandAgent!=null?'<div class="acc-agent"><span class="acc-agent-name">Demand Agent</span><span class="acc-agent-val">'+a.demandAgent+'</span></div>':'')+(a.procurementAgent!=null?'<div class="acc-agent"><span class="acc-agent-name">Procurement Agent</span><span class="acc-agent-val">'+a.procurementAgent+'</span></div>':'')+(a.workforceAgent!=null?'<div class="acc-agent"><span class="acc-agent-name">Workforce Agent</span><span class="acc-agent-val">'+a.workforceAgent+'</span></div>':'')+'</div></div>'}document.getElementById('insightsBox').innerHTML=html}catch(e){document.getElementById('insightsBox').textContent=req.aiInsights}}else{isec.style.display='none'}
+    var asec=document.getElementById('approvalSection');var fb=document.getElementById('approvalFeedback');
+    window.approveAllAwaiting=function(){var aw=allRequests.filter(function(r){return r.status==='awaiting_approval'});if(!aw.length)return;aw.forEach(function(r){r.status='approved';r.humanApproval='approved';r.approvalNote='Bulk approved.'});render()};
+    if(req.status==='awaiting_approval'){asec.style.display='block';document.getElementById('approvalBtns').style.display='flex';document.getElementById('approvalMsg').textContent='Review the AI analysis and approve or reject this order.';fb.textContent='';document.getElementById('btnApprove').onclick=function(){req.status='approved';req.humanApproval='approved';req.approvalNote='Approved by operator.';fb.textContent='✅ Approved';fb.style.color='var(--green)';render()};document.getElementById('btnReject').onclick=function(){req.status='rejected';req.humanApproval='rejected';req.approvalNote='Rejected by operator.';fb.textContent='❌ Rejected';fb.style.color='var(--red)';render()}}else if(req.humanApproval==='approved'){asec.style.display='block';document.getElementById('approvalBtns').style.display='none';document.getElementById('approvalMsg').textContent='✅ '+(req.approvalNote||'Approved by operator.')}else{asec.style.display='none'}
+    document.getElementById('mapSection').style.display=(req.status==='approved'||req.status==='completed')?'block':'none';
+    var qaSec=document.getElementById('qaSystemSection');if(req.qualityFeedback){qaSec.style.display='block';document.getElementById('qaFeedbackBox').textContent='"'+req.qualityFeedback+'"';document.getElementById('qaReportBox').textContent=req.qualityReport||'AI Autonomous Review in progress...'}else{qaSec.style.display='none'}
+}
+
+function insightRow(label,value){return '<div class="insight-row"><span class="insight-label">'+label+'</span><span class="insight-value">'+value+'</span></div>'}
+    </script>
+</body>
+
+</html>

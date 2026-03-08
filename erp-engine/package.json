@@ -1,0 +1,28 @@
+{
+  "name": "aurixa-erp",
+  "version": "1.0.0",
+  "description": "Autonomous ERP Demand Spike Detection and Planning System",
+  "main": "dist/server.js",
+  "scripts": {
+    "dev": "ts-node src/server.ts",
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "dashboard": "npx -y serve src/frontend/erp-dashboard -l 3000",
+    "user-dashboard": "npx -y serve src/frontend/user-dashboard -l 3001",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": ["erp", "autonomous", "ai", "gemini", "convex"],
+  "author": "Aurixa",
+  "license": "MIT",
+  "type": "commonjs",
+  "dependencies": {
+    "@google/generai": "^1.43.0",
+    "convex": "^1.32.0",
+    "dotenv": "^17.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^25.3.2",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  }
+}

@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demandra — Client Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Ambient Background -->
+    <div class="bg-mesh"></div>
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+
+    <!-- Header -->
+    <header class="site-header">
+        <div class="header-inner">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                        <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5" stroke="url(#logoGrad)" stroke-width="2" fill="none"/>
+                        <polygon points="12 7 17 9.8 17 14.2 12 17 7 14.2 7 9.8" fill="url(#logoGrad)" opacity="0.6"/>
+                        <defs>
+                            <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#34d399"/>
+                                <stop offset="100%" style="stop-color:#818cf8"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <div class="logo-text">
+                    <span class="logo-name">Demandra</span>
+                    <span class="logo-sub">Client Portal</span>
+                </div>
+            </div>
+            <div class="header-badge">
+                <span class="pulse-dot"></span>
+                Live System
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="content-grid">
+            <!-- Left: Request Form / History -->
+            <section class="form-section">
+                <!-- Tab Nav -->
+                <div class="portal-tabs" id="portalTabs">
+                    <button class="portal-tab active" id="tabNewRequest" onclick="switchPortalTab('new')">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                        New Request
+                    </button>
+                    <button class="portal-tab" id="tabMyOrders" onclick="switchPortalTab('history')">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                        My Orders
+                        <span class="tab-badge" id="historyBadge" style="display:none"></span>
+                    </button>
+                </div>
+
+                <!-- New Request Panel -->
+                <div id="newRequestPanel">
+                    <div class="section-label">New Demand Request</div>
+                    <h2 class="section-title">Submit Supply Request</h2>
+                    <p class="section-desc">Our AI pipeline will analyze demand, assess risk, and coordinate procurement in real time.</p>
+
+                    <form id="demandForm" class="demand-form" novalidate>
+                        <div class="form-group">
+                            <label class="form-label" for="clientId">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                                Client ID
+                            </label>
+                            <input class="form-input" type="text" id="clientId" placeholder="e.g. CLIENT_001" required>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="productName">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+                                    Product Name
+                                </label>
+                                <input class="form-input" type="text" id="productName" placeholder="e.g. Steel Rods" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="productType">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg>
+                                    Category
+                                </label>
+                                <input class="form-input" type="text" id="productType" placeholder="e.g. Raw Material">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="quantity">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+                                    Quantity
+                                </label>
+                                <input class="form-input" type="number" id="quantity" placeholder="e.g. 5000" min="1" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="threshold">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                                    Spike Threshold
+                                </label>
+                                <input class="form-input" type="number" id="threshold" placeholder="Optional">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="priority">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z"/><path d="M13 13l6 6"/></svg>
+                                Priority Level
+                            </label>
+                            <select class="form-input form-select" id="priority">
+                                <option value="normal">Normal</option>
+                                <option value="medium">Medium</option>
+                                <option value="high">High — Urgent</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="notes">Notes</label>
+                            <textarea class="form-input form-textarea" id="notes" placeholder="Additional context or requirements..."></textarea>
+                        </div>
+
+                        <div id="formStatus" class="form-msg"></div>
+
+                        <button class="btn-submit" type="submit" id="submitBtn">
+                            <span class="btn-text">Submit Request</span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- My Orders History Panel -->
+                <div id="historyPanel" style="display:none">
+                    <div class="section-label">Order History</div>
+                    <h2 class="section-title">My Orders</h2>
+                    <p class="section-desc" id="historyClientLabel">Enter a Client ID and submit a request to see your order history here.</p>
+
+                    <!-- Status Summary Bar -->
+                    <div class="history-summary" id="historySummary" style="display:none">
+                        <div class="hist-stat">
+                            <span class="hist-stat-val" id="histPending">0</span>
+                            <span class="hist-stat-lbl">Pending</span>
+                        </div>
+                        <div class="hist-stat">
+                            <span class="hist-stat-val" id="histApproved" style="color:#34d399">0</span>
+                            <span class="hist-stat-lbl">Approved</span>
+                        </div>
+                        <div class="hist-stat">
+                            <span class="hist-stat-val" id="histRejected" style="color:#f87171">0</span>
+                            <span class="hist-stat-lbl">Rejected</span>
+                        </div>
+                        <div class="hist-stat">
+                            <span class="hist-stat-val" id="histTotal" style="color:#818cf8">0</span>
+                            <span class="hist-stat-lbl">Total</span>
+                        </div>
+                    </div>
+
+                    <!-- Search -->
+                    <div class="history-search-wrap" id="historySearchWrap" style="display:none">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                        <input class="history-search" type="text" id="historySearch" placeholder="Search orders by product or ID…">
+                    </div>
+
+                    <!-- Orders Table -->
+                    <div class="history-table-wrap" id="historyTableWrap">
+                        <div class="history-empty" id="historyEmpty">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.3"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                            <span>No orders yet for this Client ID</span>
+                        </div>
+                        <table class="history-table" id="historyTable" style="display:none">
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Product</th>
+                                    <th>Qty</th>
+                                    <th>Status</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+                            <tbody id="historyTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- Right: Order Tracker -->
+            <section class="tracker-section">
+                <div id="emptyState" class="empty-state">
+                    <div class="empty-icon">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+                            <circle cx="12" cy="12" r="10" opacity="0.3"/>
+                            <path d="M12 8v4l2 2" opacity="0.5"/>
+                        </svg>
+                    </div>
+                    <div class="empty-title">No Active Order</div>
+                    <div class="empty-desc">Submit a demand request to see live tracking</div>
+                </div>
+
+                <div id="orderView" class="order-view hidden">
+                    <!-- Order Header -->
+                    <div class="order-header">
+                        <div>
+                            <div class="order-tag">Order</div>
+                            <div class="order-id" id="orderId">#--------</div>
+                        </div>
+                        <div id="spikeTag" class="spike-tag"></div>
+                    </div>
+
+                    <!-- Status Banner -->
+                    <div id="statusMsg" class="status-banner hidden"></div>
+
+                    <!-- Pipeline Steps -->
+                    <div class="pipeline-container">
+                        <div class="pipeline-label">Processing Pipeline</div>
+                        <div class="pipeline-track" id="pipelineTrack"></div>
+                    </div>
+
+                    <!-- Risk Panel -->
+                    <div id="riskBox" class="risk-panel hidden">
+                        <div class="risk-header">
+                            <span class="risk-label">Risk Assessment</span>
+                            <div class="risk-scores">
+                                <span class="risk-score" id="riskScore">—</span>
+                                <span class="risk-level" id="riskLevel">—</span>
+                            </div>
+                        </div>
+                        <div class="risk-bar-track">
+                            <div class="risk-bar-fill" id="riskFill"></div>
+                        </div>
+                    </div>
+
+                    <!-- Results Accordion -->
+                    <div id="resultsSection" class="results-section hidden">
+                        <!-- Demand Analysis -->
+                        <div id="resultAnalysis" class="result-card hidden">
+                            <div class="result-card-header" onclick="toggleCard('analysisBody')">
+                                <div class="result-card-title">
+                                    <div class="result-icon result-icon-blue">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                                    </div>
+                                    Demand Analysis
+                                </div>
+                                <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                            </div>
+                            <div class="result-card-body" id="analysisBody">
+                                <div class="data-grid" id="analysisGrid"></div>
+                                <pre class="data-raw" id="dataAnalysis"></pre>
+                            </div>
+                        </div>
+
+                        <!-- BOM -->
+                        <div id="resultBOM" class="result-card hidden">
+                            <div class="result-card-header" onclick="toggleCard('bomBody')">
+                                <div class="result-card-title">
+                                    <div class="result-icon result-icon-purple">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                                    </div>
+                                    Bill of Materials
+                                </div>
+                                <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                            </div>
+                            <div class="result-card-body" id="bomBody">
+                                <pre class="data-raw" id="dataBOM"></pre>
+                            </div>
+                        </div>
+
+                        <!-- Procurement -->
+                        <div id="resultProcurement" class="result-card hidden">
+                            <div class="result-card-header" onclick="toggleCard('procurementBody')">
+                                <div class="result-card-title">
+                                    <div class="result-icon result-icon-green">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                                    </div>
+                                    Procurement Plan
+                                </div>
+                                <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                            </div>
+                            <div class="result-card-body" id="procurementBody">
+                                <div class="procurement-table" id="dataProcurement"></div>
+                            </div>
+                        </div>
+
+                        <!-- Workforce -->
+                        <div id="resultWorkforce" class="result-card hidden">
+                            <div class="result-card-header" onclick="toggleCard('workforceBody')">
+                                <div class="result-card-title">
+                                    <div class="result-icon result-icon-amber">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                                    </div>
+                                    Workforce Plan
+                                </div>
+                                <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                            </div>
+                            <div class="result-card-body" id="workforceBody">
+                                <div class="workforce-table" id="dataWorkforce"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dispatch Status -->
+                    <div id="mapBox" class="dispatch-box hidden">
+                        <div class="dispatch-inner">
+                            <div class="dispatch-icon">
+                                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path d="M1 3h15v13H1z"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="dispatch-title">Dispatch Status</div>
+                                <div class="dispatch-tag" id="mapTag">Processing</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quality Assurance — Comprehensive Feedback Panel -->
+                    <div id="qualitySection" class="qa-section hidden">
+                        <div class="qa-header">
+                            <div class="result-icon result-icon-red">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                            </div>
+                            <span>Report Quality / Product Issue</span>
+                        </div>
+
+                        <!-- Star Rating -->
+                        <div class="qa-field-group">
+                            <label class="qa-field-label">Product Quality Rating</label>
+                            <div class="star-rating" id="starRating" role="group" aria-label="Quality rating">
+                                <button type="button" class="star" data-val="1" aria-label="1 star">★</button>
+                                <button type="button" class="star" data-val="2" aria-label="2 stars">★</button>
+                                <button type="button" class="star" data-val="3" aria-label="3 stars">★</button>
+                                <button type="button" class="star" data-val="4" aria-label="4 stars">★</button>
+                                <button type="button" class="star" data-val="5" aria-label="5 stars">★</button>
+                            </div>
+                            <div class="star-label" id="starLabel">Tap to rate</div>
+                        </div>
+
+                        <!-- Faulty Product Toggle -->
+                        <div class="qa-field-group qa-toggle-row">
+                            <label class="qa-field-label">Mark as Faulty Product?</label>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="qaFaultyToggle">
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <span id="qaFaultyLabel" class="toggle-label-text">No</span>
+                        </div>
+
+                        <!-- Issue Category -->
+                        <div class="qa-field-group">
+                            <label class="qa-field-label" for="qaCategory">Issue Category</label>
+                            <select class="form-input form-select" id="qaCategory">
+                                <option value="quality">Quality — Product does not meet spec</option>
+                                <option value="delivery">Delivery — Late, damaged, or wrong address</option>
+                                <option value="quantity">Quantity — Received wrong quantity</option>
+                                <option value="packaging">Packaging — Damaged or inadequate packaging</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+
+                        <!-- Severity -->
+                        <div class="qa-field-group">
+                            <label class="qa-field-label">Severity</label>
+                            <div class="severity-pills" id="severityPills">
+                                <button type="button" class="sev-pill sev-low active" data-sev="low">Low</button>
+                                <button type="button" class="sev-pill sev-medium" data-sev="medium">Medium</button>
+                                <button type="button" class="sev-pill sev-high" data-sev="high">High</button>
+                            </div>
+                        </div>
+
+                        <!-- Description -->
+                        <div class="qa-field-group">
+                            <label class="qa-field-label" for="qaFeedbackInput">Describe the Issue</label>
+                            <textarea class="form-input form-textarea" id="qaFeedbackInput" placeholder="Describe the quality issue in detail — include batch numbers, observed defects, or delivery conditions..."></textarea>
+                        </div>
+
+                        <div id="qaFormMsg" class="qa-form-msg"></div>
+                        <button class="btn-qa" id="qaSubmitBtn">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                            Submit Feedback to QA Agent
+                        </button>
+                    </div>
+
+                    <!-- QA Report Box (after submission / analyzed) -->
+                    <div id="qualityReportBox" class="qa-report-box hidden">
+                        <div class="qa-report-header">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                            QA Agent Report
+                        </div>
+                        <pre class="data-raw" id="dataQualityReport"></pre>
+                    </div>
+
+                    <!-- Convex Verification Banner -->
+                    <div id="convexVerifyBanner" class="convex-verify-banner hidden">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                        <span id="convexVerifyText">Order confirmed live in Convex DB</span>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script type="module" src="app.js"></script>
+    <script>
+    function toggleCard(bodyId) {
+        const body = document.getElementById(bodyId);
+        if (!body) return;
+        body.classList.toggle('open');
+        const header = body.previousElementSibling;
+        if (header) header.classList.toggle('open');
+    }
+    </script>
+</body>
+</html>

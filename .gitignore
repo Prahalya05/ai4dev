@@ -1,0 +1,139 @@
+# ═══════════════════════════════════════════════
+# AURIXA ERP — .gitignore
+# Node.js · TypeScript · Convex · Python · OS
+# ═══════════════════════════════════════════════
+
+# ── Node.js ──
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+.npm
+.node_repl_history
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# ── Environment & Secrets ──
+.env
+.env.local
+.env.development
+.env.production
+.env.staging
+.env.test
+*.env
+!.env.example
+
+# ── TypeScript ──
+dist/
+build/
+out/
+*.tsbuildinfo
+tsconfig.tsbuildinfo
+
+# ── Convex ──
+.convex/
+convex/_generated/
+convex/__temp/
+
+# ── Python ──
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+*.pyo
+*.pyd
+.Python
+.venv/
+venv/
+env/
+ENV/
+.venv
+pip-log.txt
+pip-delete-this-directory.txt
+*.egg
+*.egg-info/
+dist/
+build/
+eggs/
+parts/
+var/
+sdist/
+develop-eggs/
+.installed.cfg
+lib/
+lib64/
+.eggs/
+*.manifest
+*.spec
+
+# ── Logs ──
+logs/
+*.log
+*.log.*
+/tmp/
+
+# ── Testing ──
+coverage/
+.nyc_output/
+*.lcov
+.coverage
+htmlcov/
+.pytest_cache/
+.tox/
+
+# ── IDE / Editor ──
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+Desktop.ini
+ehthumbs.db
+
+# ── OS Artifacts ──
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Icon?
+.AppleDouble
+.LSOverride
+$RECYCLE.BIN/
+[Dd]esktop.ini
+
+# ── Caches ──
+.cache/
+.parcel-cache/
+.eslintcache
+.stylelintcache
+*.tgz
+
+# ── Runtime ──
+*.pid
+*.seed
+*.pid.lock
+.lock-wscript
+
+# ── Screenshots / Media (generated) ──
+screenshots/
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.webp
+!public/**/*.png
+!public/**/*.jpg
+!public/**/*.svg
+
+# ── Misc ──
+.gemini/
+.antigravity/
+*.bak
+*.tmp
+*.orig

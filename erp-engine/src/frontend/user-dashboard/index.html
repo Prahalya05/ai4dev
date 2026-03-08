@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AURIXA — Client Portal</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+</head>
+
+<body>
+  <div class="portal-container">
+    <aside class="form-panel">
+      <div class="panel-content">
+        <div class="brand-header">
+          <div class="brand-mark">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+            </svg>
+          </div>
+          <span class="brand-name">AURIXA</span>
+        </div>
+        
+        <div class="form-intro">
+          <h1>New Demand<br>Request</h1>
+          <p>Submit product requirements and our AI-powered autonomous engine will detect demand spikes, optimize procurement, and allocate workforce in real-time.</p>
+        </div>
+        
+        <form id="demandForm" class="request-form">
+          <div class="form-group">
+            <label for="clientId">Client ID</label>
+            <input type="text" id="clientId" value="CLI-EXT88" required placeholder="Enter your client ID">
+          </div>
+          
+          <div class="form-group">
+            <label for="productName">Product Category</label>
+            <div class="select-wrapper">
+              <select id="productName" required>
+                <option value="" disabled selected>Select category</option>
+                <option value="Raw Materials">Raw Materials</option>
+                <option value="Components">Components</option>
+                <option value="Packaging">Packaging</option>
+              </select>
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label for="productType">Product Type</label>
+            <div class="select-wrapper">
+              <select id="productType" required>
+                <option value="" disabled selected>Select type</option>
+                <option value="3-Phase Induction Motor (20HP)">3-Phase Induction Motor (20HP)</option>
+                <option value="Submersible Pump (5KW)">Submersible Pump (5KW)</option>
+                <option value="Centrifugal Pump (1000 L/m)">Centrifugal Pump (1000 L/m)</option>
+              </select>
+            </div>
+          </div>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label for="quantity">Quantity</label>
+              <input type="number" id="quantity" min="1" value="10000" required placeholder="Enter quantity">
+            </div>
+            <div class="form-group">
+              <label for="threshold">Threshold <span class="optional">(optional)</span></label>
+              <input type="number" id="threshold" min="1" placeholder="e.g. 5000">
+            </div>
+          </div>
+          
+          <button type="submit" class="submit-btn" id="submitBtn">
+            <span>Submit Request</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"/>
+              <polyline points="12 5 19 12 12 19"/>
+            </svg>
+          </button>
+          
+          <div class="form-status" id="formStatus"></div>
+        </form>
+        
+        <div class="powered-by">
+          <span>Powered by</span>
+          <div class="ai-badges">
+            <span class="ai-badge">Gemini AI</span>
+            <span class="ai-badge">Convex</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="tracking-panel">
+      <div class="tracking-content">
+        <div class="tracking-header">
+          <h2>Order Tracking</h2>
+          <div class="live-indicator">
+            <span class="live-dot"></span>
+            <span>Live</span>
+          </div>
+        </div>
+        
+        <div class="empty-state" id="emptyState">
+          <div class="empty-graphic">
+            <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.5">
+              <path d="M16 16h6"/>
+              <path d="M21 10V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4"/>
+              <path d="m3.3 7 8.7 5 8.7-5"/>
+              <path d="M12 22V12"/>
+            </svg>
+          </div>
+          <h3>Ready to Submit</h3>
+          <p>Fill out the form and submit your first demand request</p>
+        </div>
+        
+        <div class="order-view hidden" id="orderView">
+          <div class="order-header">
+            <div class="order-id-display">
+              <span class="order-label">Order ID</span>
+              <span class="order-id" id="orderId">#—</span>
+            </div>
+            <div class="spike-indicator" id="spikeIndicator">
+              <span class="spike-dot"></span>
+              <span class="spike-text">Normal Demand</span>
+            </div>
+          </div>
+          
+          <div class="risk-card hidden" id="riskCard">
+            <div class="risk-header">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/>
+                <path d="M12 9v4"/>
+                <path d="M12 17h.01"/>
+              </svg>
+              <span>Risk Assessment</span>
+            </div>
+            <div class="risk-visual">
+              <div class="risk-bar-track">
+                <div class="risk-bar-progress" id="riskBarProgress"></div>
+              </div>
+              <div class="risk-values">
+                <span class="risk-percentage" id="riskPercentage">0%</span>
+                <span class="risk-label" id="riskLabel">—</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="pipeline-section">
+            <div class="pipeline-track" id="pipelineTrack"></div>
+          </div>
+          
+          <div class="status-message hidden" id="statusMessage"></div>
+          
+          <div class="results-section hidden" id="resultsSection">
+            <div class="result-group">
+              <div class="result-card hidden" id="resultAnalysis">
+                <div class="result-header">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2a8 8 0 0 0-8 8c0 6 8 12 8 12s8-6 8-12a8 8 0 0 0-8-8z"/>
+                  </svg>
+                  <span>Demand Analysis</span>
+                </div>
+                <pre class="result-content" id="dataAnalysis"></pre>
+              </div>
+              
+              <div class="result-card hidden" id="resultBOM">
+                <div class="result-header">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="8" y1="6" x2="21" y2="6"/>
+                    <line x1="8" y1="12" x2="21" y2="12"/>
+                    <line x1="8" y1="18" x2="21" y2="18"/>
+                    <line x1="3" y1="6" x2="3.01" y2="6"/>
+                    <line x1="3" y1="12" x2="3.01" y2="12"/>
+                    <line x1="3" y1="18" x2="3.01" y2="18"/>
+                  </svg>
+                  <span>Bill of Materials</span>
+                </div>
+                <pre class="result-content" id="dataBOM"></pre>
+              </div>
+              
+              <div class="result-card hidden" id="resultProcurement">
+                <div class="result-header">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M16 16h6"/>
+                    <path d="M21 10V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4"/>
+                    <path d="m3.3 7 8.7 5 8.7-5"/>
+                    <path d="M12 22V12"/>
+                  </svg>
+                  <span>Procurement Plan</span>
+                </div>
+                <pre class="result-content" id="dataProcurement"></pre>
+              </div>
+              
+              <div class="result-card hidden" id="resultWorkforce">
+                <div class="result-header">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                    <circle cx="9" cy="7" r="4"/>
+                  </svg>
+                  <span>Workforce Allocation</span>
+                </div>
+                <pre class="result-content" id="dataWorkforce"></pre>
+              </div>
+            </div>
+          </div>
+          
+          <div class="logistics-card hidden" id="logisticsCard">
+            <div class="logistics-header">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+              <span>Logistics</span>
+            </div>
+            <span class="logistics-status" id="logisticsStatus">Initiated</span>
+            <div class="logistics-map">
+              <iframe 
+                width="100%" 
+                height="140"
+                style="border:0; border-radius: 8px; filter: invert(90%) hue-rotate(180deg);"
+                loading="lazy"
+                allowfullscreen
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15224.999273461426!2d78.3694086!3d17.4477382!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb93dc8c5d69df%3A0x19688beb557fa0ee!2sHITEC%20City%2C%20Hyderabad%2C%20Telangana%20500081!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin">
+              </iframe>
+            </div>
+          </div>
+          
+          <div class="qa-section hidden" id="qaSection">
+            <div class="qa-card">
+              <div class="qa-header">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                  <line x1="12" y1="9" x2="12" y2="13"/>
+                  <line x1="12" y1="17" x2="12.01" y2="17"/>
+                </svg>
+                <span>Report Quality Issue</span>
+              </div>
+              <p class="qa-description">Did you encounter any material defects or logistical errors? Describe the fault below.</p>
+              <textarea 
+                id="qaFeedbackInput"
+                class="qa-input"
+                placeholder="Describe the fault or defect..."
+              ></textarea>
+              <button class="qa-submit-btn" id="qaSubmitBtn">
+                Submit to AI QA Agent
+              </button>
+            </div>
+          </div>
+          
+          <div class="qa-report-card hidden" id="qaReportCard">
+            <div class="qa-header report">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="16" y1="13" x2="8" y2="13"/>
+                <line x1="16" y1="17" x2="8" y2="17"/>
+              </svg>
+              <span>Standardized QA Report</span>
+            </div>
+            <pre class="qa-report-content" id="dataQualityReport"></pre>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js" type="module"></script>
+</body>
+
+</html>

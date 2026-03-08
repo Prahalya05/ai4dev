@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demandra — Vendor Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="bg-mesh"></div>
+
+    <!-- Header -->
+    <header class="site-header">
+        <div class="header-inner">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                        <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5" stroke="url(#lG)" stroke-width="2" fill="none"/>
+                        <polygon points="12 7 17 9.8 17 14.2 12 17 7 14.2 7 9.8" fill="url(#lG)" opacity="0.6"/>
+                        <defs><linearGradient id="lG" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#34d399"/><stop offset="100%" style="stop-color:#818cf8"/></linearGradient></defs>
+                    </svg>
+                </div>
+                <div class="logo-text">
+                    <span class="logo-name">Demandra</span>
+                    <span class="logo-sub">Vendor Portal</span>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="header-badge">
+                    <span class="pulse-dot"></span>
+                    Fulfillment Queue
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="layout">
+        <!-- Sidebar: Batch List -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-title">Active Batches</div>
+                <div class="sidebar-count" id="batchCount">—</div>
+            </div>
+            <div class="request-list" id="requestList">
+                <div class="list-loading">
+                    <div class="spinner-ring"></div>
+                    <span>Loading batches...</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main: Detail Panel -->
+        <main class="detail-panel">
+            <!-- Empty State -->
+            <div id="emptyView" class="empty-view">
+                <div class="empty-icon-wrap">
+                    <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                        <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+                        <line x1="12" y1="22.08" x2="12" y2="12"/>
+                    </svg>
+                </div>
+                <div class="empty-title">Select a batch to review</div>
+                <div class="empty-desc">Incoming procurement batches appear in the sidebar in real time</div>
+            </div>
+
+            <!-- Detail View -->
+            <div id="detailView" class="detail-view" style="display:none">
+                <!-- Badge row -->
+                <div class="detail-badge-row">
+                    <span class="detail-req-label" id="detId">REQ #--------</span>
+                    <span class="detail-status-badge" id="detStatus">PENDING</span>
+                </div>
+
+                <!-- Product Title -->
+                <h2 class="detail-product-name" id="detProd">Product Name</h2>
+
+                <!-- Info cards grid -->
+                <div class="info-grid">
+                    <div class="info-card">
+                        <div class="info-card-label">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+                            Quantity
+                        </div>
+                        <div class="info-card-value" id="detQty">0</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-card-label">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                            Est. Cost
+                        </div>
+                        <div class="info-card-value" id="detCost" style="color:#34d399">$0</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-card-label">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                            Vendor
+                        </div>
+                        <div class="info-card-value" id="detVendor" style="color:#818cf8">—</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-card-label">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                            SLA Window
+                        </div>
+                        <div class="info-card-value" style="color:#fbbf24">7 Days</div>
+                    </div>
+                </div>
+
+                <!-- Compliance notes -->
+                <div class="compliance-box">
+                    <div class="compliance-header">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                        Compliance & Routing
+                    </div>
+                    <div class="compliance-lines">
+                        <div class="comp-line"><span class="comp-dot green"></span>Compliance Match: Acceptable</div>
+                        <div class="comp-line"><span class="comp-dot green"></span>Autorouting delegated by Command Center</div>
+                        <div class="comp-line"><span class="comp-dot amber"></span>Awaiting vendor acknowledgement</div>
+                    </div>
+                </div>
+
+                <!-- Client Request Info -->
+                <div class="detail-section" id="clientInfoSection" style="display:none">
+                    <div class="detail-section-header">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                        Client Request Info
+                    </div>
+                    <div class="detail-info-rows" id="clientInfoRows"></div>
+                </div>
+
+                <!-- AI Insights -->
+                <div class="detail-section" id="aiInsightsSection" style="display:none">
+                    <div class="detail-section-header">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                        AI Insights
+                    </div>
+                    <div id="aiInsightsRows"></div>
+                </div>
+
+                <!-- Bill of Materials -->
+                <div class="detail-section" id="bomSection" style="display:none">
+                    <div class="detail-section-header bom-toggle" onclick="this.parentElement.classList.toggle('bom-open')">
+                        <div style="display:flex;align-items:center;gap:0.5rem">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                            Bill of Materials
+                        </div>
+                        <svg class="bom-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </div>
+                    <div class="bom-body" id="bomBody"></div>
+                </div>
+
+                <!-- QA Alert -->
+                <div class="qa-alert-banner" id="qaAlertBanner" style="display:none">
+                    <div class="qa-alert-icon">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                    </div>
+                    <div class="qa-alert-content">
+                        <div class="qa-alert-title">Client Quality Alert</div>
+                        <div class="qa-alert-body" id="qaAlertBody">—</div>
+                    </div>
+                    <span class="qa-alert-sev" id="qaAlertSev">LOW</span>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="action-bar" id="actionBar">
+                    <button class="btn btn-accept" id="btnAccept">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                        Acknowledge & Dispatch
+                    </button>
+                    <button class="btn btn-reject" id="btnReject">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                        Reject
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+
+    <!-- Dispatch Overlay -->
+    <div id="dispatchOverlay" class="dispatch-overlay">
+        <div class="dispatch-modal">
+            <div class="dispatch-check">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div class="dispatch-title">Dispatched!</div>
+            <div class="dispatch-sub">Order <span id="dispatchId">#--------</span> marked as approved.<br>Client dashboard updated in real time.</div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="toast"></div>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>

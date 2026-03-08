@@ -1,0 +1,27 @@
+{
+  "name": "demandra",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "ts-node server.ts",
+    "dashboard": "npx -y serve erp-dashboard -l 3000",
+    "user-dashboard": "npx -y serve user-dashboard -l 3001",
+    "vendor-dashboard": "npx -y serve vendor-dashboard -l 3002",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@google/genai": "^1.43.0",
+    "convex": "^1.32.0",
+    "dotenv": "^17.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.37",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  }
+}
